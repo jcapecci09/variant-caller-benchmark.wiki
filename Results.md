@@ -1,0 +1,8 @@
+## Time & Complexity
+Runtime increased with sequencing coverage for all three tools (Fig. 2A). BCFtools was the fastest at every coverage level, increasing from ~3.5 min at 10x to ~8 min at 40x. GATK HaplotypeCaller was the slowest, roughly 3.5-4x slower than BCFtools across all coverages (~12 min at 10x to ~31 min at 40x), and it also showed the greatest variability between replicates. FreeBayes performed similarly to BCFtools at 10x (~4 min), but its runtime diverged at higher coverages, reaching ~2x that of BCFtools at 30x and 40x (~14 and ~16 min, respectively).
+
+Peak memory usage, measured as maximum resident set size (RSS), differed far more between tools than between coverage levels (Fig. 2B). BCFtools used the least memory (~0.1 GB), followed by FreeBayes (~0.2 GB), and both stayed flat across coverages. GATK HaplotypeCaller used the most memory by a wide margin (~1.3-2.0 GB), about 7-8x that of FreeBayes and ~14x that of BCFtools. Its memory usage was also less stable, peaking at ~2.0 GB at 30x before returning to ~1.4 GB at 40x. The cause of this spike was not investigated. Overall, BCFtools was the most efficient tool in both runtime and memory, with FreeBayes a close second on memory and an intermediate performer on runtime.
+<div align="center">
+  <img width="1000" height="300" alt="image" src="https://github.com/user-attachments/assets/490389e7-a25c-46f8-92e9-aa842a1d95c1" />
+</div>
+Figure 2. Runtime and memory usage of variant callers across coverage. (A) Time (min) and (B) maximum RSS (GB) for BCFtools, FreeBayes, and GATK HaplotypeCaller at 10x-40x coverage. Shaded bands show variability across replicates.
